@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
