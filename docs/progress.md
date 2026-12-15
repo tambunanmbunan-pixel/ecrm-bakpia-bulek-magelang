@@ -110,3 +110,5 @@
   - [x] Pemisahan layout `resources/views/layouts/public.blade.php` (bebas menu Admin/Owner & role switcher) dan `resources/views/layouts/internal.blade.php` (TailAdmin bersih tanpa atributsi, menu sesuai role `admin`/`owner`, tombol *"Lihat Website Publik"* tab baru, & logout ke `/staff/login`).
   - [x] Pemisahan gerbang autentikasi pelanggan (`/login` & `/register` khusus `pelanggan`) vs gerbang internal staf/pemilik (`/staff/login` khusus `admin` & `owner`, tombol demo hanya aktif pada `APP_ENV=local`).
   - [x] Rute member terstruktur (`/member/dashboard`, `/member/poin`, `/member/testimoni`, `/member/pengaduan`) serta pengalihan tamu & proteksi RBAC ketat di `routes/web.php` dan `bootstrap/app.php` (`11 passed, 164 assertions`).
+
+- Verified storefront UI, lead capture, and catalog views by Muhammad Farhan Tambunan.
