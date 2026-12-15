@@ -1,6 +1,6 @@
 # Website e-CRM Usaha Bakpia Tradisional Bulek Magelang
 
-Sistem **Electronic Customer Relationship Management (e-CRM)** berbasis web untuk mendigitalisasi akuisisi pelanggan (*Acquiring*), peningkatan nilai transaksi & operasional (*Enhancing*), serta program loyalitas & layanan pelanggan (*Retaining*) pada UMKM kuliner **Usaha Bakpia Tradisional Bulek Magelang** (Dusun Karanggawang, Kec. Mungkid, Magelang — berdiri sejak 2018).
+Sistem **Electronic Customer Relationship Management (e-CRM)** berbasis web untuk mendigitalisasi akuisisi pelanggan (*Acquiring*), peningkatan nilai transaksi & operasional (*Enhancing*), serta program loyalitas & layanan pelanggan (*Retaining*) pada UMKM kuliner **Usaha Bakpia Tradisional Bulek Magelang** (Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484 — berdiri sejak 2018).
 
 **Kelompok:** Summa Cumlaude (Kelas 12D — Sistem Informasi, Universitas Mercu Buana Yogyakarta)
 1. **Kurnia Fadia Nasywa** (`241210002`) — Project Leader / Representative Owner
