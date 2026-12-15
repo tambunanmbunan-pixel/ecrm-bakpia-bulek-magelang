@@ -314,7 +314,7 @@
                                 <div>
                                     <dt class="font-semibold">Alamat Lengkap</dt>
                                     <dd class="text-[#5C4638]">
-                                        Dusun Karanggawang, Kec. Mungkid, Kab. Magelang, Jawa Tengah 56512
+                                        Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484
                                     </dd>
                                 </div>
                             </div>

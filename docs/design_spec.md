@@ -89,7 +89,7 @@ Koleksi variabel FigCraft **`Bakpia Bulek Tokens`** (`VariableCollectionId:1`) m
   3. **Banner Promo & Bonus Member Baru:** Sorotan kontras tinggi (`#8B4513`) untuk insentif **Bonus Saldo Awal `+20 Loyalty Point`** saat registrasi dan info diskon 10% paket hajatan.
   4. **Highlight 2 Varian Unggulan:** Dua kartu utama berdampingan — **Bakpia Rasa Kacang Hijau** (badge `#2E7D32`, `Rp 38.000 / boks isi 20 pcs`, stok `46 Boks`) dan **Bakpia Rasa Ubi Ungu** (badge `#6A1B9A`, `Rp 42.000 / boks isi 20 pcs`, stok `18 Boks`, info *bundling* hemat Rp3.000).
   5. **Ringkasan Testimoni Pelanggan:** Skor rata-rata `4.9 / 5.0` beserta 3 kartu ulasan yang mewakili 3 segmen CPM (*Grosir Hajatan*, *Wisatawan*, *Retail Lokal*).
-  6. **Footer Resmi (`StoreFooter`):** Alamat lengkap **Dusun Karanggawang, Kec. Mungkid, Kabupaten Magelang**, jam buka `07.30 – 20.00 WIB`, nomor WhatsApp Admin, dan ringkasan aturan *Loyalty Point*.
+  6. **Footer Resmi (`StoreFooter`):** Alamat lengkap **Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484**, jam buka `07.30 – 20.00 WIB`, nomor WhatsApp Admin, dan ringkasan aturan *Loyalty Point*.
 
 ### 4.2 Layar 2: Halaman Katalog Produk & Lokasi — Frame `A2` (ID `361`)
 * **Strategi CRM:** *Acquiring* (transparansi stok harian, daya tahan produk untuk wisatawan, & kemudahan navigasi lokasi).

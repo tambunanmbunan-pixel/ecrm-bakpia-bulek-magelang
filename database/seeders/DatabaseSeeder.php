@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
             'level_member' => 'platinum',
             'points' => 0,
             'points_expired_at' => now()->addYear(),
-            'address' => 'Dusun Karanggawang, Kec. Mungkid, Kabupaten Magelang, Jawa Tengah',
+            'address' => 'Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484',
         ]);
 
         $admin = User::create([
@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
             'level_member' => 'platinum',
             'points' => 0,
             'points_expired_at' => now()->addYear(),
-            'address' => 'Dusun Karanggawang, Kec. Mungkid, Kabupaten Magelang, Jawa Tengah',
+            'address' => 'Dusun Karanggawang, Kabupaten Magelang, Jawa Tengah',
         ]);
 
         // 2. 5 Akun Pelanggan (3 Segmen & 3 Tier Member)

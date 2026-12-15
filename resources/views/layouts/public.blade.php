@@ -212,7 +212,7 @@
             <div>
                 <p class="font-semibold text-[#2C1E16]">Rumah Produksi &amp; Toko</p>
                 <p class="mt-2 leading-relaxed">
-                    Dusun Karanggawang, Kec. Mungkid, Kabupaten Magelang, Jawa Tengah (±10 menit dari Candi Mendut &amp; Borobudur).
+                    Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484 (±10 menit dari Candi Mendut &amp; Borobudur).
                 </p>
                 <p class="mt-2 font-semibold text-[#8B4513]">Buka Setiap Hari: 07.30 – 20.00 WIB</p>
                 <p class="mt-1">WhatsApp Admin: <a href="https://wa.me/6281126508800" target="_blank" rel="noreferrer" class="font-mono font-semibold text-[#2E7D32] hover:underline">0811-2650-8800</a></p>

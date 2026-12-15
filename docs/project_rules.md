@@ -43,7 +43,7 @@ Dokumen ini berisi **aturan wajib pengembangan (Engineering & Business Guardrail
 
 1. **Profil Resmi Usaha:**
    * **Nama Usaha:** Usaha Bakpia Tradisional Bulek Magelang (berdiri sejak tahun **2018**).
-   * **Lokasi Rumah Produksi & Toko:** **Dusun Karanggawang, Kec. Mungkid, Magelang, Jawa Tengah** (±10 menit dari kawasan Candi Mendut & Borobudur).
+   * **Lokasi Rumah Produksi & Toko:** **Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484** (±10 menit dari kawasan Candi Mendut & Borobudur).
    * **Jam Operasional:** Setiap hari pukul **`07.30 – 20.00 WIB`**.
 2. **Produk Utama (Kemasan Boks Isi 20 Pcs):**
    * Fokus katalog utama pada dua varian khas unggulan (masing-masing **boks isi 20 pcs**):

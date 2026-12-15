@@ -186,7 +186,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
                                 <circle cx="12" cy="10" r="3"/>
                             </svg>
-                            <span>Dusun Karanggawang, Kec. Mungkid, Kabupaten Magelang, Jawa Tengah 56512 (±10 menit dari Candi Mendut &amp; Borobudur)</span>
+                            <span>Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484 (±10 menit dari Candi Mendut &amp; Borobudur)</span>
                         </p>
                         <p class="flex items-start gap-2.5">
                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#8B4513]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -206,7 +206,7 @@
                             Chat WhatsApp Admin (0811-2650-8800)
                         </a>
                         <a
-                            href="https://www.google.com/maps/search/?api=1&query=Dusun+Karanggawang+Mungkid+Magelang"
+                            href="https://www.google.com/maps/search/?api=1&query=Jl.+Joyoningrat+No.+RT+06+RW+09+Karanggawang+Jumoyo+Salam+Magelang+56484"
                             target="_blank"
                             rel="noreferrer"
                             class="inline-flex items-center gap-2 rounded-xl border border-[#D8C5B2] px-4 py-2.5 text-xs font-semibold text-[#5C2D0C] hover:bg-[#FDF8F2]"
@@ -220,7 +220,7 @@
                     <div class="h-72 w-full overflow-hidden rounded-xl border border-[#E6D7C7] bg-[#F5EFE6]">
                         <iframe
                             title="Peta Lokasi Dusun Karanggawang, Magelang — Bakpia Tradisional Bulek"
-                            src="https://maps.google.com/maps?q=Dusun%20Karanggawang%20Mungkid%20Magelang&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                            src="https://maps.google.com/maps?q=Jl.%20Joyoningrat%20RT%2006%20RW%2009%20Karanggawang%20Jumoyo%20Salam%20Magelang%2056484&t=&z=15&ie=UTF8&iwloc=&output=embed"
                             class="h-full w-full border-0"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"

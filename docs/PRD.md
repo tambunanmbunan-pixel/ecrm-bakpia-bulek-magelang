@@ -16,7 +16,7 @@
 ## 1. Ringkasan & Latar Belakang
 
 ### 1.1 Ringkasan Produk
-**Website e-CRM Bakpia Tradisional Bulek Magelang** adalah aplikasi web terintegrasi yang dirancang untuk mendigitalisasi pengelolaan hubungan pelanggan, katalog produk, pemesanan (*pre-order* & POS kasir), program loyalitas (*loyalty point*), serta analitik bisnis pada UMKM kuliner **Usaha Bakpia Tradisional Bulek** (berdiri sejak 2018 di Dusun Karanggawang, Kec. Mungkid, Magelang, Jawa Tengah; jam operasional `07.30 – 20.00 WIB`).
+**Website e-CRM Bakpia Tradisional Bulek Magelang** adalah aplikasi web terintegrasi yang dirancang untuk mendigitalisasi pengelolaan hubungan pelanggan, katalog produk, pemesanan (*pre-order* & POS kasir), program loyalitas (*loyalty point*), serta analitik bisnis pada UMKM kuliner **Usaha Bakpia Tradisional Bulek** (berdiri sejak 2018 di Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484; jam operasional `07.30 – 20.00 WIB`).
 
 Produk utama yang dipasarkan dalam kemasan **boks isi 20 pcs** adalah:
 1. **Bakpia Rasa Kacang Hijau** — Varian klasik legendaris dengan isian kacang hijau kupas lembut dan kulit *pastry* panggang oven tradisional (harga acuan awal: `Rp38.000 / boks`).
@@ -86,7 +86,7 @@ Sistem ini dibangun di atas tiga pilar strategi CRM:
   * *Story:* Sebagai **Pelanggan**, saya ingin melihat katalog Bakpia Kacang Hijau & Ubi Ungu beserta harga, stok harian, dan peta lokasi tanpa harus login, agar saya bisa memutuskan pembelian dengan cepat.
   * *Acceptance Criteria:*
     * Menampilkan foto produk, nama varian, harga per boks (isi 20 pcs), deskripsi/komposisi, dan jumlah stok tersedia secara *real-time*.
-    * Menampilkan alamat rumah produksi Dusun Karanggawang, Kec. Mungkid, Magelang, jam operasional (`07.30 – 20.00 WIB`), kontak WhatsApp, dan sematan Google Maps.
+    * Menampilkan alamat rumah produksi Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484, jam operasional (`07.30 – 20.00 WIB`), kontak WhatsApp, dan sematan Google Maps.
 * **US-03 (Pemesanan / Pre-Order & Cross-Selling — *Acquiring & Enhancing* | UC-03):**
   * *Story:* Sebagai **Pelanggan**, saya ingin memesan bakpia melalui keranjang/checkout online dan melihat penawaran *bundling*, agar saya mendapatkan harga terbaik dan bukti pesanan digital.
   * *Acceptance Criteria:*
@@ -275,7 +275,7 @@ erDiagram
 
 | No | Ketergantungan / Risiko | Dampak | Rencana Mitigasi |
 | :-: | :--- | :---: | :--- |
-| 1 | **Ketergantungan Layanan Eksternal:** Google Maps Embed & tautan *direct* WhatsApp Admin. | Sedang | Menyediakan alamat teks lengkap (Dusun Karanggawang, Kec. Mungkid, Magelang), petunjuk arah tertulis, dan nomor WhatsApp statis sebagai cadangan. |
+| 1 | **Ketergantungan Layanan Eksternal:** Google Maps Embed & tautan *direct* WhatsApp Admin. | Sedang | Menyediakan alamat teks lengkap (Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484), petunjuk arah tertulis, dan nomor WhatsApp statis sebagai cadangan. |
 | 2 | **Ketidaksesuaian Data Antar-Dokumen Lama:** Perbedaan aturan poin pada dokumen UTS (1 poin/Rp10rb) dengan WS 3 & WS 4 (10 poin/Rp10rb). | Sedang | Menetapkan **PRD v1.0 ini (standar terpadu WS 3 & WS 4)** beserta `docs/project_rules.md` sebagai satu-satunya acuan resmi (*Single Source of Truth*) pada implementasi WS 5 & WS 6. |
 | 3 | **Kompatibilitas Environment PHP 8.2:** Laravel 12+ atau beberapa pustaka terbaru membutuhkan PHP >= 8.3/8.4. | Tinggi | Mengunci versi framework pada **Laravel 11.x** (`"php": "^8.2"`) yang kompatibel penuh dengan PHP 8.2.12 XAMPP lokal. |
 | 4 | **Adaptasi Staf Toko / Pemilik (Bulek):** Kebiasaan mencatat manual di buku nota kertas. | Tinggi | Merancang antarmuka Admin/POS dan Dashboard Owner berbasis TailAdmin yang ringkas, berbahasa Indonesia sehari-hari yang jelas, tanpa istilah teknis membingungkan. |

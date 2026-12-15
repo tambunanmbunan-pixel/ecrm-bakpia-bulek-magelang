@@ -10,7 +10,7 @@
         <div class="flex items-start justify-between border-b-2 border-[#8B4513] pb-4">
             <div>
                 <h1 class="font-display text-2xl font-bold text-[#8B4513]">Laporan Bisnis e-CRM — Bakpia Tradisional Bulek Magelang</h1>
-                <p class="mt-1 text-xs text-slate-600">Dusun Karanggawang, Kec. Mungkid, Magelang · Dicetak: {{ now()->translatedFormat('d F Y, H:i') }} WIB</p>
+                <p class="mt-1 text-xs text-slate-600">Jl. Joyoningrat No.rt 06, RW.09, Karanggawang, Jumoyo, Kec. Salam, Kabupaten Magelang, Jawa Tengah 56484 · Dicetak: {{ now()->translatedFormat('d F Y, H:i') }} WIB</p>
             </div>
             <button type="button" onclick="window.print()" class="no-print rounded-lg bg-[#8B4513] px-4 py-2 text-xs font-semibold text-white">
                 Cetak / Simpan PDF
