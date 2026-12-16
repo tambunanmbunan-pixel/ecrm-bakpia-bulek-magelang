@@ -116,7 +116,7 @@ git push origin main
 ### 3. Commit Anggota 3 — Keranjang, Cross-Selling, Checkout & Tukar Poin (Cinthia Klaricha Pebrin)
 ```bash
 git config user.name "Cinthia Klaricha Pebrin"
-git config user.email "cinthia.pebrin@example.com"
+git config user.email "cinthiaklaricha@gmail.com"
 git add app/Services/CheckoutService.php app/Http/Controllers/CartController.php resources/views/storefront/product-detail.blade.php resources/views/storefront/cart.blade.php resources/views/storefront/receipt.blade.php
 git commit -m "feat(cart): implementasi keranjang, cross-selling Rp3.000, checkout atomik & struk digital"
 git push origin main
