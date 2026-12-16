@@ -134,7 +134,7 @@ git push origin main
 ### 5. Commit Anggota 1 (Commit ke-5) — Auth, Panel Admin POS, Executive Owner & Testing (Kurnia Fadia Nasywa)
 ```bash
 git config user.name "Kurnia Fadia Nasywa"
-git config user.email "kurnia.fadia@example.com"
+git config user.email "kurniafadianasywa@gmail.com"
 git add app/Http/Controllers/AuthController.php app/Http/Controllers/Admin/ app/Http/Controllers/Owner/ resources/views/auth/ resources/views/admin/ resources/views/owner/ routes/ tests/ README.md
 git commit -m "feat(admin-owner): auth multi-role, kasir POS, impor CSV leads, dashboard owner & blackbox test"
 git push origin main
