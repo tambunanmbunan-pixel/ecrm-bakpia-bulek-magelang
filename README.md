@@ -125,7 +125,7 @@ git push origin main
 ### 4. Commit Anggota 4 — Portal Member, Testimoni, Keluhan & Dokumentasi (Latifa Arif Fatunisa)
 ```bash
 git config user.name "Latifa Arif Fatunisa"
-git config user.email "latifa.arif@example.com"
+git config user.email "tifarifa93@gmail.com"
 git add app/Http/Controllers/MemberController.php resources/views/member/ docs/
 git commit -m "feat(retaining): portal member, tukar poin, testimoni +5 poin, tiket keluhan & dokumentasi WS5"
 git push origin main
