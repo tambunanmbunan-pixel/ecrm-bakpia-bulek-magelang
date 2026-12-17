@@ -121,7 +121,7 @@
                         <span class="font-sans text-xs font-normal text-[#5C4638]">tiket</span>
                     </p>
                     <p class="mt-1 text-[11px] text-[#6B574A]">
-                        {{ $complaints->where('status', 'selesai')->count() }} selesai · {{ $complaints->whereIn('status', ['pending', 'diproses'])->count() }} aktif
+                        {{ $complaints->where('status', 'selesai')->count() }} selesai · {{ $complaints->whereIn('status', ['open', 'pending', 'diproses'])->count() }} aktif
                     </p>
                 </div>
             </div>

@@ -51,6 +51,10 @@
                     <span class="text-[#7A6252]">Status Pesanan</span>
                     <span class="font-semibold capitalize text-[#8B4513]">{{ str_replace('_', ' ', $order->status) }}</span>
                 </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#7A6252]">Status Pembayaran</span>
+                    <span class="font-semibold {{ $order->payment_status === 'paid' ? 'text-emerald-700' : 'text-amber-700' }}">{{ $order->payment_status === 'paid' ? 'Lunas / Terkonfirmasi' : 'Menunggu Pembayaran' }}</span>
+                </div>
             </div>
 
             <div class="mt-4 space-y-2.5 border-b border-dashed border-[#D8C5B2] pb-4">
@@ -95,13 +99,27 @@
                     <span class="font-mono font-semibold text-[#8B4513]">+{{ $order->points_earned }} poin</span>
                 </div>
                 <p class="mt-1 text-[#7A6252]">
-                    @if($order->user_id)
+                    @if($order->user_id && $order->payment_status === 'paid')
                         Poin telah dicatat dan ditambahkan ke saldo member Anda (masa berlaku 6 bulan).
+                    @elseif($order->user_id)
+                        Poin akan ditambahkan setelah pembayaran dikonfirmasi.
                     @else
                         Daftar sebagai member agar transaksi berikutnya langsung mengumpulkan poin loyalitas!
                     @endif
                 </p>
             </div>
+
+            @if($order->payment_method === 'QRIS' && $order->payment_status !== 'paid')
+                <div class="mt-6">
+                    <x-qris-simulation :amount="$order->total_amount" />
+                    @if(auth()->id() === $order->user_id)
+                        <form method="POST" action="{{ route('orders.qris.confirm', $order->order_code) }}" class="mt-4 text-center">
+                            @csrf
+                            <button class="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800">Simulasi Scan &amp; Konfirmasi Pembayaran QRIS</button>
+                        </form>
+                    @endif
+                </div>
+            @endif
 
             @if($order->notes)
                 <p class="mt-3 text-xs text-[#7A6252]">

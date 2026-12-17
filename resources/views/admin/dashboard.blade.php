@@ -36,6 +36,13 @@
             </div>
         </div>
 
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Total Produk</p><p class="mt-1 text-2xl font-bold text-slate-900">{{ $stats['total_products'] }}</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Total Pesanan</p><p class="mt-1 text-2xl font-bold text-slate-900">{{ $stats['total_orders'] }}</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Testimoni Masuk</p><p class="mt-1 text-2xl font-bold text-slate-900">{{ $stats['total_testimonials'] }}</p></div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-xs text-slate-500">Produk Terfavorit</p><p class="mt-1 text-sm font-bold text-slate-900">{{ $stats['favorite_product'] }}</p></div>
+        </div>
+
         @if(session('pos_receipt_code'))
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
                 <span>Struk Digital transaksi POS <strong class="font-mono">{{ session('pos_receipt_code') }}</strong> siap dicetak.</span>
@@ -237,6 +244,18 @@
                         </div>
                     </div>
 
+                    <div x-show="paymentMethod === 'QRIS'" x-cloak class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+                        <p class="font-black tracking-wide text-slate-900">▦ QRIS</p>
+                        <p class="text-xs font-semibold text-slate-700">Bakpia Tradisional Bulek Magelang</p>
+                        <p class="text-[10px] text-slate-500">NMID Simulasi: ID1026000881234</p>
+                        <div class="mx-auto my-2 grid h-28 w-28 grid-cols-7 gap-0.5 bg-white p-2" aria-label="QRIS simulasi">
+                            @for($q=0;$q<49;$q++)<span class="{{ ($q * 17 + $q * $q) % 7 < 3 ? 'bg-slate-900' : 'bg-white' }}"></span>@endfor
+                        </div>
+                        <p class="text-[10px] text-slate-500">Total pembayaran</p>
+                        <p class="font-mono text-lg font-bold text-slate-900" x-text="formatRp(totalAmount)"></p>
+                        <p class="text-[10px] text-amber-700">Simulasi demo • berlaku selama <span data-qris-timer>05:00</span></p>
+                    </div>
+
                     {{-- Summary --}}
                     <div class="space-y-1 rounded-xl bg-slate-50 p-3 text-xs">
                         <div class="flex justify-between text-slate-600">
@@ -263,7 +282,7 @@
                     :disabled="cart.length === 0"
                     class="w-full rounded-xl bg-[#8B4513] px-4 py-3 text-xs font-semibold text-white hover:bg-[#70360E] disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    Selesaikan Transaksi POS &amp; Terbitkan Struk
+                    <span x-text="paymentMethod === 'QRIS' ? 'Simulasi Scan & Konfirmasi Pembayaran QRIS' : 'Selesaikan Transaksi POS & Terbitkan Struk'"></span>
                 </button>
             </form>
         </div>

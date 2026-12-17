@@ -68,7 +68,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->route('member.dashboard')
+            ->intended(route('member.dashboard'))
             ->with('success', "Sugeng rawuh, {$user->name}! Saldo poin Anda saat ini {$user->points} poin.");
     }
 
@@ -131,7 +131,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->route('member.dashboard')
+            ->intended(route('member.dashboard'))
             ->with('success', "Selamat datang, {$user->name}! Akun Silver Member Anda aktif dengan bonus +20 poin awal.");
     }
 

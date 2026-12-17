@@ -332,6 +332,8 @@ class CheckoutService
                 'order_date' => now(),
                 'pickup_date' => $payload['pickup_date'],
                 'payment_method' => $payload['payment_method'],
+                'payment_status' => $payload['payment_method'] === 'Bayar di Toko' ? 'paid' : 'pending',
+                'paid_at' => $payload['payment_method'] === 'Bayar di Toko' ? now() : null,
                 'subtotal' => $calc['subtotal'],
                 'discount_amount' => $calc['totalDiscount'],
                 'total_amount' => $calc['totalAmount'],
@@ -356,7 +358,7 @@ class CheckoutService
             }
 
             // Kreditkan poin loyalitas ke member & evaluasi kenaikan tier otomatis
-            if ($user && $user->role === 'pelanggan' && $calc['earnedPoints'] > 0) {
+            if ($user && $user->role === 'pelanggan' && $calc['earnedPoints'] > 0 && $order->payment_status === 'paid') {
                 $lockedUser = User::whereKey($user->id)->lockForUpdate()->first();
                 if ($lockedUser) {
                     $newExpiry = now()->addMonths(LoyaltyService::POINTS_EXPIRY_MONTHS);

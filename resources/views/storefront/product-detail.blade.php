@@ -181,5 +181,8 @@
                 </div>
             </section>
         @endif
+        <div class="rounded-xl border border-[#E6D7C7] bg-white px-5 py-4 text-sm text-[#5C4638]">
+            Ingin melihat pengalaman pembeli lain? <a href="{{ route('testimonials.public') }}" class="font-semibold text-[#8B4513] hover:underline">Baca ulasan terverifikasi &rarr;</a>
+        </div>
     </div>
 @endsection

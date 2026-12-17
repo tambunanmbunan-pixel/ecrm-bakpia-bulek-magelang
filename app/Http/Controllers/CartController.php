@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\PointTransaction;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\CheckoutService;
+use App\Services\LoyaltyService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use RuntimeException;
 
@@ -224,6 +228,44 @@ class CartController extends Controller
         return redirect()
             ->route('orders.receipt', $order->order_code)
             ->with('success', "Pesanan {$order->order_code} berhasil dibuat! Stok boks diperbarui dan Struk Digital telah diterbitkan.");
+    }
+
+    public function confirmQris(string $orderCode): RedirectResponse
+    {
+        $order = DB::transaction(function () use ($orderCode) {
+            $order = Order::where('order_code', $orderCode)
+                ->where('user_id', auth()->id())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($order->payment_method !== 'QRIS') {
+                abort(422, 'Pesanan ini tidak menggunakan pembayaran QRIS.');
+            }
+
+            if ($order->payment_status !== 'paid') {
+                $order->update(['payment_status' => 'paid', 'paid_at' => now()]);
+                if ($order->user_id && $order->points_earned > 0 && ! PointTransaction::where('order_id', $order->id)->where('type', 'earn_order')->exists()) {
+                    $user = User::whereKey($order->user_id)->lockForUpdate()->firstOrFail();
+                    $expiry = now()->addMonths(LoyaltyService::POINTS_EXPIRY_MONTHS);
+                    $user->increment('points', $order->points_earned);
+                    $user->update(['points_expired_at' => $expiry]);
+                    PointTransaction::create([
+                        'user_id' => $user->id,
+                        'order_id' => $order->id,
+                        'type' => 'earn_order',
+                        'points' => $order->points_earned,
+                        'description' => "Poin transaksi QRIS {$order->order_code}",
+                        'expires_at' => $expiry,
+                    ]);
+                    LoyaltyService::syncUserTier($user->fresh());
+                }
+            }
+
+            return $order;
+        });
+
+        return redirect()->route('orders.receipt', $order->order_code)
+            ->with('success', 'Pembayaran QRIS simulasi berhasil dikonfirmasi. Struk digital Anda siap.');
     }
 
     public function receipt(string $orderCode): View

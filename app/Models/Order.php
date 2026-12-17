@@ -21,6 +21,8 @@ class Order extends Model
         'order_date',
         'pickup_date',
         'payment_method',
+        'payment_status',
+        'paid_at',
         'subtotal',
         'discount_amount',
         'total_amount',
@@ -35,6 +37,7 @@ class Order extends Model
         return [
             'order_date' => 'datetime',
             'pickup_date' => 'date',
+            'paid_at' => 'datetime',
             'subtotal' => 'integer',
             'discount_amount' => 'integer',
             'total_amount' => 'integer',

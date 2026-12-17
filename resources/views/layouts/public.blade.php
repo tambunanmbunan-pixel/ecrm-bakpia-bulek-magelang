@@ -47,6 +47,7 @@
                 <a href="{{ route('catalog.index') }}" class="whitespace-nowrap transition-colors hover:text-[#8B4513] {{ request()->routeIs('catalog.*', 'products.*') ? 'font-semibold text-[#8B4513]' : '' }}">
                     Katalog &amp; Lokasi
                 </a>
+                <a href="{{ route('testimonials.public') }}" class="whitespace-nowrap transition-colors hover:text-[#8B4513] {{ request()->routeIs('testimonials.public') ? 'font-semibold text-[#8B4513]' : '' }}">Ulasan</a>
                 @if($customer)
                     <a href="{{ route('member.dashboard') }}" class="whitespace-nowrap transition-colors hover:text-[#8B4513] {{ request()->routeIs('member.*') ? 'font-semibold text-[#8B4513]' : '' }}">
                         Portal Member
@@ -147,6 +148,7 @@
                 <a href="{{ route('catalog.index') }}" class="rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('catalog.*', 'products.*') ? 'bg-[#FDF8F2] font-semibold text-[#8B4513]' : 'text-[#3E2C22] hover:bg-[#FDF8F2]' }}">
                     Katalog &amp; Lokasi
                 </a>
+                <a href="{{ route('testimonials.public') }}" class="rounded-lg px-3 py-2.5 text-sm font-medium text-[#3E2C22] hover:bg-[#FDF8F2]">Ulasan Pelanggan</a>
                 <a href="{{ route('cart.index') }}" class="rounded-lg px-3 py-2.5 text-sm font-medium {{ request()->routeIs('cart.*') ? 'bg-[#FDF8F2] font-semibold text-[#8B4513]' : 'text-[#3E2C22] hover:bg-[#FDF8F2]' }}">
                     Keranjang ({{ $cartCount ?? 0 }})
                 </a>
@@ -231,6 +233,7 @@
             <span>&copy; {{ date('Y') }} Usaha Bakpia Tradisional Bulek Magelang. Seluruh hak cipta dilindungi.</span>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="{{ route('catalog.index') }}" class="hover:text-[#8B4513]">Katalog &amp; Lokasi</a>
+                <a href="{{ route('testimonials.public') }}" class="hover:text-[#8B4513]">Ulasan Pelanggan</a>
                 <a href="{{ route('cart.index') }}" class="hover:text-[#8B4513]">Keranjang Pre-Order</a>
                 <a href="{{ route('login') }}" class="hover:text-[#8B4513]">Portal Member</a>
             </div>

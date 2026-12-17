@@ -48,6 +48,16 @@ class HomeController extends Controller
         ));
     }
 
+    public function reviews(): View
+    {
+        $testimonials = Testimonial::with('user')
+            ->where('is_approved', true)
+            ->latest()
+            ->paginate(12);
+
+        return view('storefront.reviews', compact('testimonials'));
+    }
+
     public function storeLead(Request $request): RedirectResponse
     {
         $validated = $request->validate([

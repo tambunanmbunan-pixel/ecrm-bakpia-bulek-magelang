@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('category', 80);
             $table->string('title', 150);
             $table->text('message');
-            $table->enum('status', ['pending', 'diproses', 'selesai'])->default('pending');
+            $table->enum('status', ['open', 'pending', 'diproses', 'selesai'])->default('open');
             $table->text('admin_response')->nullable();
             $table->foreignId('responded_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('responded_at')->nullable();

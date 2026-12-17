@@ -5,7 +5,7 @@
 * **Database Utama:** `ecrm_bakpia_bulek` (MySQL / MariaDB)
 * **Framework & Stack:** Laravel 11.x (PHP 8.2) + Tailwind CSS + TailAdmin Laravel (Tanpa Atributsi)
 * **Desain UI/UX FigCraft:** `designs/ecrm_bakpia_bulek_magelang.figcraft` & `docs/design_spec.md`
-* **Terakhir Diperbarui:** Tahap 6 Selesai (100%) — QA End-to-End, Black Box Testing, Panduan Git & Bahan Laporan Worksheet 5 & 6 Lengkap
+* **Terakhir Diperbarui:** Paket pengumpulan Worksheet 6 lengkap — revisi fitur, 15 tes lulus, README, dump SQL, dan deliverable siap Word.
 
 ---
 
@@ -82,7 +82,7 @@
 ### Tahap 5: Implementasi Modul Retaining Pelanggan, Panel Operasional Admin & Executive Owner (`SELESAI`)
 - [x] **Modul Penukaran Poin Mandiri (`B6` | *Retaining*):** Katalog tukar `100 poin` (Voucher Rp5.000) & `250 poin` (Voucher Gratis 1 Boks), validasi masa berlaku 6 bulan & kecukupan saldo, terbit kode voucher unik (`VCR-5K-*` / `VCR-BOX-*`) siap pakai di Checkout, & log mutasi poin.
 - [x] **Modul Testimoni & Rating Bintang (`B6` | *Retaining*):** Input rating `1–5 bintang` & komentar pada pesanan `selesai` + otomatis kreditkan **`+5 poin`** (maks. 1x per pesanan).
-- [x] **Modul Pengaduan / Tiket Keluhan (`B6` | *Retaining*):** Form tiket keluhan pelanggan (`TKT-YYYYMMDD-XXX`, status `pending`) & tampilan balasan resmi Admin.
+- [x] **Modul Pengaduan / Tiket Keluhan (`B6` | *Retaining*):** Form tiket keluhan pelanggan (`TKT-YYYYMMDD-XXX`, status awal `open`) & tampilan balasan resmi Admin.
 - [x] **Dashboard Admin & Kasir POS Digital (`B7` — TailAdmin Tanpa Atributsi | *Enhancing & Retaining*):**
   - [x] Ringkasan 5 KPI operasional harian & status stok boks matang.
   - [x] **Modul Kasir POS Digital** toko fisik lengkap dengan popup rekomendasi *Cross-Selling* otomatis, pemilihan member, hitung kembalian + validasi pembayaran/stok kurang, potong stok otomatis, kredit poin langsung, & cetak struk digital.
@@ -112,3 +112,13 @@
   - [x] Rute member terstruktur (`/member/dashboard`, `/member/poin`, `/member/testimoni`, `/member/pengaduan`) serta pengalihan tamu & proteksi RBAC ketat di `routes/web.php` dan `bootstrap/app.php` (`11 passed, 164 assertions`).
 
 - Verified storefront UI, lead capture, and catalog views by Muhammad Farhan Tambunan.
+
+### Revisi Prioritas Dosen — Worksheet 6 (SELESAI)
+- [x] **Ulasan publik & member:** Tambah halaman `/ulasan` dengan daftar ulasan terverifikasi dan navigasi yang dapat diklik; alur rating 1–5, ulasan per pesanan selesai, moderasi, dan bonus +5 poin tetap dibatasi satu kali per pesanan.
+- [x] **Akses pelanggan & staf:** Checkout, portal ulasan, pengaduan, poin, profil, dan riwayat menggunakan gerbang pelanggan; tamu diarahkan ke login dengan pesan yang jelas dan kembali ke halaman tujuan setelah login maupun pendaftaran. `/admin/*` khusus admin dan `/owner/*` khusus owner. Katalog, keranjang, lead capture, dan baca ulasan tetap publik.
+- [x] **QRIS simulasi:** Tambah QRIS lokal tanpa API eksternal, NMID simulasi, nominal dinamis, timer, status pembayaran, tombol konfirmasi idempoten, kredit poin saat pembayaran QRIS terkonfirmasi, dan struk digital. Kasir POS menampilkan simulasi QRIS dan menyimpan status bayar.
+- [x] **Dashboard Admin:** Tambah ringkasan total produk, pesanan, testimoni, dan produk terfavorit selain KPI operasional harian yang sudah tersedia.
+- [x] Migrasi `payment_status`, `paid_at`, dan status tiket `open` berhasil diterapkan ke MySQL `ecrm_bakpia_bulek`; seeder tiket juga menetapkan status awal `open`.
+- [x] Verifikasi akhir fitur setelah revisi: `php artisan test` — **15 passed (224 assertions)**; `npm.cmd run build` — berhasil.
+- [x] **Bukti Worksheet 6:** `README.txt`, dump struktur dan data `database/ecrm_bakpia_bulek.sql`, serta bahan Word-ready `docs/deliverable_ws6.md` (D1–D5).
+- [x] **Tiket layanan:** Migrasi status awal `open`, penyelarasan data lama dari `pending`, balasan Admin dan tampilan status pada Portal Member.

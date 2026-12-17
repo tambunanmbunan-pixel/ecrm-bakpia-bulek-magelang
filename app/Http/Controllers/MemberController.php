@@ -323,11 +323,11 @@ class MemberController extends Controller
             'category' => $validated['category'],
             'title' => trim($validated['title']),
             'message' => trim($validated['message']),
-            'status' => 'pending',
+            'status' => 'open',
         ]);
 
         return redirect()
             ->route('member.dashboard', ['tab' => 'pengaduan'])
-            ->with('success', "Tiket pengaduan {$ticketCode} berhasil dibuat dengan status Pending. Admin Bakpia Bulek akan menanggapi dalam <= 24 jam.");
+            ->with('success', "Tiket pengaduan {$ticketCode} berhasil dibuat dengan status Open. Admin Bakpia Bulek akan menanggapi dalam <= 24 jam.");
     }
 }

@@ -190,7 +190,7 @@
                                 Data Pemesan &amp; Pembayaran
                             </h2>
                             @guest
-                                <a href="{{ route('login') }}" class="text-xs font-semibold text-[#8B4513] hover:underline">
+                                <a href="{{ route('checkout') }}" class="text-xs font-semibold text-[#8B4513] hover:underline">
                                     Login / Daftar agar dapat +{{ $calc['earnedPoints'] }} poin
                                 </a>
                             @endguest
@@ -223,6 +223,11 @@
                                 >
                                 @error('customer_phone') <p class="mt-1 text-xs text-red-700">{{ $message }}</p> @enderror
                             </div>
+                        </div>
+
+                        <div x-show="payment === 'QRIS'" x-cloak class="rounded-xl bg-slate-50 p-3">
+                            <x-qris-simulation :amount="$calc['totalAmount']" />
+                            <p class="mt-2 text-center text-[11px] text-slate-500">Kode ini untuk simulasi presentasi; konfirmasi pembayaran tersedia setelah pesanan dibuat.</p>
                         </div>
 
                         <div class="grid gap-4 sm:grid-cols-2">
@@ -381,6 +386,7 @@
                             </div>
                         @endif
 
+                        @auth
                         <button
                             type="submit"
                             form="checkout-form"
@@ -389,6 +395,12 @@
                         >
                             Konfirmasi Pesanan &amp; Terbitkan Struk Digital
                         </button>
+                        @else
+                        <a href="{{ route('checkout') }}" class="block w-full rounded-xl bg-[#8B4513] px-5 py-3.5 text-center text-sm font-semibold text-white hover:bg-[#70360E]">
+                            Login / Daftar untuk Checkout
+                        </a>
+                        <p class="text-center text-xs text-[#7A6252]">Keranjang tetap tersimpan. Silakan login agar pesanan dan poin tercatat di akun Anda.</p>
+                        @endauth
                     </div>
                 </div>
             </div>

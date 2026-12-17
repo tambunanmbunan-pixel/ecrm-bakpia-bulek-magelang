@@ -23,6 +23,9 @@
         }"
         class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8"
     >
+        @if(session('access_notice'))
+            <div role="alert" class="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{{ session('access_notice') }}</div>
+        @endif
         <div class="grid gap-8 lg:grid-cols-12">
             {{-- Tabbed Register (+20 Poin) & Customer Login Form --}}
             <div class="mx-auto w-full max-w-2xl rounded-2xl border border-[#E6D7C7] bg-white p-6 sm:p-8 lg:col-span-12">

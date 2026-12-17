@@ -10,6 +10,7 @@ use App\Models\OrderItem;
 use App\Models\PointTransaction;
 use App\Models\Product;
 use App\Models\PromoCampaign;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Services\CheckoutService;
 use App\Services\LoyaltyService;
@@ -31,9 +32,13 @@ class DashboardController extends Controller
             'pending_orders' => Order::where('status', 'pending')->count(),
             'low_stock_count' => Product::where('status', 'active')->where('stock_daily', '<=', 15)->count(),
             'total_stock' => (int) Product::where('status', 'active')->sum('stock_daily'),
-            'open_complaints' => Complaint::whereIn('status', ['pending', 'diproses'])->count(),
+            'open_complaints' => Complaint::whereIn('status', ['open', 'pending', 'diproses'])->count(),
             'new_leads' => Lead::where('status', 'new')->count(),
             'total_customers' => User::where('role', 'pelanggan')->count(),
+            'total_products' => Product::count(),
+            'total_orders' => Order::count(),
+            'total_testimonials' => Testimonial::count(),
+            'favorite_product' => Product::query()->withSum('orderItems as sold_boxes', 'quantity')->orderByDesc('sold_boxes')->value('name') ?? 'Belum ada penjualan',
         ];
 
         $products = Product::where('status', 'active')->orderBy('id')->get();
@@ -158,6 +163,8 @@ class DashboardController extends Controller
                     'order_date' => now(),
                     'pickup_date' => now()->toDateString(),
                     'payment_method' => $validated['payment_method'],
+                    'payment_status' => in_array($validated['payment_method'], ['Bayar di Toko', 'QRIS'], true) ? 'paid' : 'pending',
+                    'paid_at' => in_array($validated['payment_method'], ['Bayar di Toko', 'QRIS'], true) ? now() : null,
                     'subtotal' => $calc['subtotal'],
                     'discount_amount' => $calc['totalDiscount'],
                     'total_amount' => $calc['totalAmount'],

@@ -18,10 +18,83 @@ class Progres2FlowTest extends TestCase
 {
     use DatabaseTransactions;
 
+    public function test_checkout_and_member_actions_are_customer_only_and_reviews_are_public(): void
+    {
+        $this->get('/checkout')
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('access_notice');
+
+        $this->get('/member/testimoni')
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('access_notice');
+        $this->get('/member/pengaduan')
+            ->assertRedirect(route('login'))
+            ->assertSessionHas('access_notice');
+
+        $this->post('/checkout', [])->assertRedirect(route('login'))->assertSessionHas('access_notice');
+        $this->post('/member/testimoni', [])->assertRedirect(route('login'))->assertSessionHas('access_notice');
+        $this->post('/member/pengaduan', [])->assertRedirect(route('login'))->assertSessionHas('access_notice');
+
+        $this->get('/checkout');
+        $this->post('/login', ['email' => 'sari@pelanggan.id', 'password' => 'password123'])
+            ->assertRedirect(route('checkout'));
+
+        $this->get('/ulasan')
+            ->assertOk()
+            ->assertSee('Ulasan Pembeli Terverifikasi');
+    }
+
+    public function test_invalid_password_stays_on_customer_login_with_error(): void
+    {
+        $this->from('/login')->post('/login', [
+            'email' => 'sari@pelanggan.id',
+            'password' => 'sandi-salah',
+        ])->assertRedirect('/login')
+            ->assertSessionHasErrors('email');
+    }
+
+    public function test_checkout_rejects_stock_that_changed_after_cart_addition(): void
+    {
+        $customer = User::where('email', 'ani@magelang.id')->firstOrFail();
+        $product = Product::where('variant', 'kacang_hijau')->firstOrFail();
+        $ordersBefore = Order::where('user_id', $customer->id)->count();
+        $this->actingAs($customer);
+
+        $this->post('/keranjang/tambah', ['product_id' => $product->id, 'quantity' => 2])
+            ->assertSessionHas('success');
+        $product->update(['stock_daily' => 1]);
+
+        $this->from('/keranjang')->post('/checkout', [
+            'customer_name' => $customer->name,
+            'customer_phone' => $customer->phone,
+            'pickup_date' => now()->addDay()->toDateString(),
+            'payment_method' => 'QRIS',
+        ])->assertRedirect('/keranjang')
+            ->assertSessionHas('error', 'Stok Bakpia Rasa Kacang Hijau tidak mencukupi (tersisa 1 boks).');
+
+        $this->assertSame($ordersBefore, Order::where('user_id', $customer->id)->count());
+        $this->assertSame(1, $product->fresh()->stock_daily);
+    }
+
+    public function test_staff_demo_accounts_can_login_using_the_documented_login_forms(): void
+    {
+        $this->post('/login', ['email' => 'sari@pelanggan.id', 'password' => 'password123'])
+            ->assertRedirect(route('member.dashboard'));
+        $this->post('/logout');
+
+        $this->post('/staff/login', ['email' => 'admin@bakpiabulek.id', 'password' => 'password123'])
+            ->assertRedirect(route('admin.dashboard'));
+        $this->post('/staff/logout');
+
+        $this->post('/staff/login', ['email' => 'owner@bakpiabulek.id', 'password' => 'password123'])
+            ->assertRedirect(route('owner.dashboard'));
+    }
+
     public function test_member_retaining_redeem_points_testimonial_and_complaint(): void
     {
         $sari = User::where('email', 'sari@pelanggan.id')->firstOrFail();
-        $initialPoints = $sari->points; // 340
+        $sari->update(['points' => 240]);
+        $initialPoints = 240;
 
         $this->actingAs($sari);
 
@@ -60,6 +133,7 @@ class Progres2FlowTest extends TestCase
         ]);
 
         $pointsBeforeReview = $sari->points;
+        $this->get('/member/testimoni')->assertOk()->assertSee('Tulis Ulasan')->assertSee('Rating Bintang');
         $this->post('/member/testimoni', [
             'order_id' => $order->id,
             'rating' => 5,
@@ -70,6 +144,7 @@ class Progres2FlowTest extends TestCase
         $sari->refresh();
         $this->assertSame($pointsBeforeReview + 5, $sari->points);
         $this->assertDatabaseHas('testimonials', ['order_id' => $order->id, 'rating' => 5]);
+        $this->get('/member/testimoni')->assertSee('Bakpia hangat dan lembut, cocok untuk oleh-oleh keluarga!');
 
         // Duplikat ulasan pada pesanan sama ditolak
         $this->post('/member/testimoni', [
@@ -89,8 +164,11 @@ class Progres2FlowTest extends TestCase
         $this->assertDatabaseHas('complaints', [
             'user_id' => $sari->id,
             'title' => 'Konfirmasi jam ambil pre-order',
-            'status' => 'pending',
+            'status' => 'open',
         ]);
+        $newComplaint = Complaint::where('title', 'Konfirmasi jam ambil pre-order')->firstOrFail();
+        $admin = User::where('email', 'admin@bakpiabulek.id')->firstOrFail();
+        $this->actingAs($admin)->get('/admin/keluhan')->assertOk()->assertSee($newComplaint->ticket_code);
     }
 
     public function test_admin_pos_orders_products_leads_csv_complaints_and_campaigns(): void
@@ -162,12 +240,18 @@ class Progres2FlowTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'wawan.csv@example.com', 'points' => 20]);
 
         // 6. Balas tiket keluhan -> otomatis status selesai
-        $complaint = Complaint::where('status', 'pending')->firstOrFail();
+        $complaint = Complaint::where('status', 'open')->firstOrFail();
         $this->post("/admin/keluhan/{$complaint->id}/balas", [
             'admin_response' => 'Mohon maaf atas ketidaknyamanannya, kami ganti dengan kemasan baru.',
             'status' => 'selesai',
         ])->assertSessionHas('success');
         $this->assertSame('selesai', $complaint->fresh()->status);
+        $customerWithTicket = User::findOrFail($complaint->user_id);
+        $this->actingAs($customerWithTicket)
+            ->get('/member/pengaduan')
+            ->assertOk()
+            ->assertSee('Mohon maaf atas ketidaknyamanannya, kami ganti dengan kemasan baru.');
+        $this->actingAs($admin);
 
         // 7. Buat kampanye promo & simulasi kirim
         $this->post('/admin/promo', [
@@ -192,15 +276,15 @@ class Progres2FlowTest extends TestCase
         $admin = User::where('email', 'admin@bakpiabulek.id')->firstOrFail();
         $pelanggan = User::where('email', 'sari@pelanggan.id')->firstOrFail();
 
-        // Owner dapat akses dashboard Owner, PDF, CSV, serta halaman Admin
+        // Owner hanya dapat akses dashboard Owner, PDF, dan CSV.
         $this->actingAs($owner);
         $this->get('/owner/dashboard')->assertStatus(200)->assertSee('Executive Dashboard Owner')->assertSee('Operasional Toko');
         $this->get('/owner/laporan')->assertStatus(200)->assertSee('Laporan Bisnis e-CRM');
         $csvRes = $this->get('/owner/export/csv');
         $csvRes->assertStatus(200);
         $this->assertStringContainsString('text/csv', (string) $csvRes->headers->get('content-type'));
-        $this->get('/admin/dashboard')->assertStatus(200)->assertSee('Kasir POS Digital');
-        $this->get('/admin/pelanggan')->assertStatus(200);
+        $this->get('/admin/dashboard')->assertRedirect(route('owner.dashboard'));
+        $this->get('/admin/pelanggan')->assertRedirect(route('owner.dashboard'));
 
         // Admin ditolak masuk halaman owner
         $this->actingAs($admin);

@@ -497,7 +497,7 @@ class DatabaseSeeder extends Seeder
             'category' => 'Kualitas Produk',
             'title' => 'Sudut dus kemasan penyok saat diterima kurir',
             'message' => 'Salah satu sudut dus kemasan agak penyok saat diterima dari kurir lokal, untung isi bakpianya tetap utuh dan masih hangat.',
-            'status' => 'pending',
+            'status' => 'open',
         ]);
     }
 }

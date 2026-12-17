@@ -260,6 +260,7 @@
                 <h2 class="mt-1 font-display text-2xl font-semibold text-[#2C1E16] sm:text-3xl">
                     Dipercaya Keluarga, Wisatawan &amp; Panitia Hajatan Magelang
                 </h2>
+                <a href="{{ route('testimonials.public') }}" class="mt-2 inline-flex text-sm font-semibold text-[#8B4513] hover:underline">Lihat semua ulasan pelanggan &rarr;</a>
                 <div class="mt-6 grid gap-6 md:grid-cols-3">
                     @foreach($testimonials as $item)
                         @php

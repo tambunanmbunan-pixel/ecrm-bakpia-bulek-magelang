@@ -114,11 +114,11 @@ class Progres1FlowTest extends TestCase
 
         $this->post('/staff/logout')->assertRedirect(route('staff.login'));
 
-        // Owner login melalui gerbang khusus /staff/login (dapat akses halaman Owner & Admin)
+        // Owner login melalui gerbang khusus /staff/login dan hanya dapat membuka area Owner.
         $this->post('/staff/demo-login', ['demo_email' => 'owner@bakpiabulek.id'])
             ->assertRedirect(route('owner.dashboard'));
         $this->get('/owner/dashboard')->assertStatus(200)->assertSee('Executive Dashboard Owner')->assertSee('Operasional Toko');
-        $this->get('/admin/dashboard')->assertStatus(200)->assertSee('Dashboard Operasional');
+        $this->get('/admin/dashboard')->assertRedirect(route('owner.dashboard'));
 
         $this->post('/staff/logout')->assertRedirect(route('staff.login'));
 
@@ -206,7 +206,20 @@ class Progres1FlowTest extends TestCase
         $this->assertSame($initialStockKH - 3, $kacangHijau->stock_daily);
         $this->assertSame($initialStockUU - 1, $ubiUngu->stock_daily);
 
-        // Verifikasi penambahan poin & pencatatan point_transactions di MySQL
+        // Poin QRIS baru dikreditkan setelah simulasi pembayaran terkonfirmasi.
+        $user->refresh();
+        $this->assertSame($initialPoints, $user->points);
+        $this->assertSame('pending', $order->payment_status);
+        $this->get(route('orders.receipt', $order->order_code))
+            ->assertSee('NMID Simulasi: ID1026000881234')
+            ->assertSee('Simulasi Scan & Konfirmasi Pembayaran QRIS');
+        $this->post(route('orders.qris.confirm', $order->order_code))
+            ->assertRedirect(route('orders.receipt', $order->order_code));
+        $this->post(route('orders.qris.confirm', $order->order_code))
+            ->assertRedirect(route('orders.receipt', $order->order_code));
+        $order->refresh();
+        $this->assertSame('paid', $order->payment_status);
+        $this->assertNotNull($order->paid_at);
         $user->refresh();
         $this->assertSame($initialPoints + 130, $user->points);
         $this->assertDatabaseHas('point_transactions', [

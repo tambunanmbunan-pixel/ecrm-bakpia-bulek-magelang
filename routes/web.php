@@ -31,8 +31,13 @@ Route::delete('/keranjang/hapus/{product}', [CartController::class, 'remove'])->
 Route::post('/keranjang/cross-sell', [CartController::class, 'applyCrossSell'])->name('cart.cross-sell');
 Route::post('/keranjang/upsell', [CartController::class, 'toggleUpsell'])->name('cart.upsell');
 Route::post('/keranjang/promo', [CartController::class, 'applyPromo'])->name('cart.promo');
-Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout.store');
+Route::middleware(['auth', 'role:pelanggan'])->group(function () {
+    Route::get('/checkout', [CartController::class, 'index'])->name('checkout');
+    Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout.store');
+    Route::post('/pesanan/{orderCode}/qris-konfirmasi', [CartController::class, 'confirmQris'])->name('orders.qris.confirm');
+});
 Route::get('/pesanan/{orderCode}/struk', [CartController::class, 'receipt'])->name('orders.receipt');
+Route::get('/ulasan', [HomeController::class, 'reviews'])->name('testimonials.public');
 
 // =========================================================================
 // 2. AUTENTIKASI PELANGGAN (/login & /register) — Khusus Role Pelanggan
@@ -75,7 +80,7 @@ Route::get('/admin/login', fn () => redirect()->route('staff.login'));
 // =========================================================================
 // 5. PANEL INTERNAL ADMIN & KASIR POS (/admin/...) — RBAC: role:admin,owner
 // =========================================================================
-Route::middleware(['auth', 'role:admin,owner'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', fn () => redirect()->route('admin.dashboard'));
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::post('/pos', [AdminDashboardController::class, 'storePos'])->name('pos.store');
